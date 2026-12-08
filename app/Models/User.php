@@ -30,5 +30,6 @@ class User extends Authenticatable
         ];
 
         // TODO: hasmany books relatie toevoegen
+        //// Als dit de Author was, ja
     }
 }
