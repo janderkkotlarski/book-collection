@@ -34,6 +34,8 @@ const book = bookStore.getters.byId(bookId);
 
 // TODO: ik zou de actions eenmalig in de App.vue gebruiken zodat je in 1 keer alle data van de backend ophaalt. 
 // Op de pagina's kun je dan getters gebruiken om het specifieke item op te vragen
+//// Heb ik geprobeerd, daardoor gaat de error message en de error bag niet geleegd worden na het doorschakelen naar
+//// een andere pagina, de action refreshes legen en verversen de hele error reutemeteut als minstens een ervan elke keer aangeroepen worden.
 authorStore.actions.getAll();
 
 reviewStore.actions.getAll();

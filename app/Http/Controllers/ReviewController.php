@@ -7,24 +7,24 @@ use App\Models\Review;
 use App\Http\Requests\StoreReviewRequest;
 use Illuminate\Http\Request;
 
+function presentViews() {
+    return ReviewResource::collection(Review::all());
+}
+
 class ReviewController extends Controller
 {
     public function index() {
-        return ReviewResource::collection(Review::all());
+        return presentViews();
     }
 
     public function store(StoreReviewRequest $request) {
-        $review = Review::create($request->validated());
-
-        $reviews = Review::all();
-        return ReviewResource::collection($reviews);
+        Review::create($request->validated());
+        return presentViews();
     }
 
     public function update(StoreReviewRequest $request, Review $review) {
         $review->update($request->validated());
-
-        $reviews = Review::all();
-        return ReviewResource::collection($reviews);
+        return presentViews();
     }
 
     public function destroy(Review $review) {

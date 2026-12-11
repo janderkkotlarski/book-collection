@@ -10,27 +10,30 @@ use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Exceptions\HttpResponseException;
 
+function presentAuthors() {
+    return AuthorResource::collection(Author::all());
+}
+
 class AuthorController extends Controller
 {
     public function index() {
-        return AuthorResource::collection(Author::all());
+        return presentAuthors();
     }
 
     public function store(StoreAuthorRequest $request) {
-        // $author kan weggelaten worden
-        $author = Author::create($request->validated());
+        Author::create($request->validated());
 
-        // TODO: ik zou zelf de voorkeur geven aan het returnen van de opgeslagen author, en alleen deze returnen en bijwerken in de vue store
+        // // TODO: ik zou zelf de voorkeur geven aan het returnen van de opgeslagen author, en alleen deze returnen en bijwerken in de vue store
+        //// Na het succesvol toevoegen van een auteur, de gebruiker wordt teruggestuurd naar de overzichtspagina.
 
-        $authors = Author::all();
-        return AuthorResource::collection($authors);
+        // AuthorController::index;
+
+        return presentAuthors();
     }
 
     public function update(StoreAuthorRequest $request, Author $author) {
         $author->update($request->validated());
-
-        $authors = Author::all();
-        return AuthorResource::collection($authors);
+        return presentAuthors();
     }
 
     public function destroy(Author $author) {

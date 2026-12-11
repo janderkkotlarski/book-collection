@@ -10,24 +10,26 @@ use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Exceptions\HttpResponseException;
 
+function presentBooks() {
+    return BookResource::collection(Book::all());
+}
+
 class BookController extends Controller
 {
     public function index() {
-        return BookResource::collection(Book::all());
+        return presentBooks();
     }
 
     public function store(StoreBookRequest $request) {
-        $book = Book::create($request->validated());
+        Book::create($request->validated());
 
-        $books = Book::all();
-        return BookResource::collection($books);
+        return presentBooks();
     }
 
     public function update(StoreBookRequest $request, Book $book) {
         $book->update($request->validated());
 
-        $books = Book::all();
-        return BookResource::collection($books);
+        return presentBooks();
     }
 
     public function destroy(Book $book) {
